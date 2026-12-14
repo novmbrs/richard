@@ -14,7 +14,7 @@ jobs:
     # can't dispatch into pullfrog/app), and skip if pushed by our bot (breaks
     # the loop).
     if: github.repository == 'pullfrog/pullfrog' && github.actor != 'pullfrog[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.actor == 'kyledickey' && github.triggering_actor == 'kyledickey' && !github.event.pull_request.head.repo.fork && 'novmbr-sm' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v6
 
